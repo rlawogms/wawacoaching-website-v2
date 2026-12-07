@@ -1632,4 +1632,10 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://wawa-coaching.co.kr/news/%EC%88%98%EC%8B%9C%ED%95%A9%EA%B2%A9%EC%9E%90%EB%B0%9C%ED%91%9C-%EC%A7%91%EC%A4%91-%EC%BD%94%EC%B9%AD%EC%A0%90%EA%B2%80.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
