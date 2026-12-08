@@ -51,12 +51,11 @@
 <section class="map-embed-section">
   <div class="map-embed-left">
   <div class="map-embed-wrap">
-    <iframe src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%ED%8C%8C%EC%A3%BC%EC%8B%9C%20%EA%B2%BD%EC%9D%98%EB%A1%9C1240%EB%B2%88%EA%B8%B8%2037-1%20%20%EB%AA%85%ED%92%88%ED%94%84%EB%9D%BC%EC%9E%903%EC%B0%A8%20605%ED%98%B8&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="센터 위치 지도"></iframe>
+    <div id="kakao-map" style="width:100%;height:100%;"></div>
   </div>
   <div class="map-directions">
     <div class="map-directions-title">오시는 길</div>
     <div class="map-directions-addr">경기 파주시 경의로1240번길 37-1 명품프라자3차 6층 605호 / (지번) 와동동 1466-1</div>
-    <div class="map-directions-note">지도 확인이 원활하지 않을 수도 있어서 정확한 위치는 "지도에서 보기"를 확인해보세요.</div>
   </div>
   </div>
   <div class="map-consult-card">
@@ -174,5 +173,22 @@
   })();
 </script>
 
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=f78f8b0807a34e4ac5e937477afbba51&libraries=services&autoload=false"></script>
+<script>
+  kakao.maps.load(function() {
+    var container = document.getElementById('kakao-map');
+    if (!container) return;
+    var geocoder = new kakao.maps.services.Geocoder();
+    var fallback = new kakao.maps.LatLng(37.5665, 126.9780);
+    var map = new kakao.maps.Map(container, { center: fallback, level: 4 });
+    geocoder.addressSearch("경기 파주시 경의로1240번길 37-1 명품프라자3차 6층 605호 / (지번) 와동동 1466-1", function(result, status) {
+      if (status === kakao.maps.services.Status.OK) {
+        var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+        map.setCenter(coords);
+        new kakao.maps.Marker({ map: map, position: coords });
+      }
+    });
+  });
+</script>
 </body>
 </html>

@@ -51,12 +51,11 @@
 <section class="map-embed-section">
   <div class="map-embed-left">
   <div class="map-embed-wrap">
-    <iframe src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%EA%B9%80%ED%8F%AC%EC%8B%9C%20%EC%82%AC%EC%9A%B0%EC%A4%91%EB%A1%9C%2077%20%20%EC%82%BC%EC%A0%95%EC%82%AC%EC%9D%B4%EB%B2%84%ED%94%84%EB%9D%BC%EC%9E%90%20304&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="센터 위치 지도"></iframe>
+    <div id="kakao-map" style="width:100%;height:100%;"></div>
   </div>
   <div class="map-directions">
     <div class="map-directions-title">오시는 길</div>
     <div class="map-directions-addr">경기 김포시 사우중로 77 삼정사이버프라자 304호 / (지번) 북변동 824</div>
-    <div class="map-directions-note">지도 확인이 원활하지 않을 수도 있어서 정확한 위치는 "지도에서 보기"를 확인해보세요.</div>
   </div>
   </div>
   <div class="map-consult-card">
@@ -176,5 +175,22 @@
   })();
 </script>
 
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=f78f8b0807a34e4ac5e937477afbba51&libraries=services&autoload=false"></script>
+<script>
+  kakao.maps.load(function() {
+    var container = document.getElementById('kakao-map');
+    if (!container) return;
+    var geocoder = new kakao.maps.services.Geocoder();
+    var fallback = new kakao.maps.LatLng(37.5665, 126.9780);
+    var map = new kakao.maps.Map(container, { center: fallback, level: 4 });
+    geocoder.addressSearch("경기 김포시 사우중로 77 삼정사이버프라자 304호 / (지번) 북변동 824", function(result, status) {
+      if (status === kakao.maps.services.Status.OK) {
+        var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+        map.setCenter(coords);
+        new kakao.maps.Marker({ map: map, position: coords });
+      }
+    });
+  });
+</script>
 </body>
 </html>

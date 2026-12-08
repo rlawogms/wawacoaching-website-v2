@@ -51,12 +51,11 @@
 <section class="map-embed-section">
   <div class="map-embed-left">
   <div class="map-embed-wrap">
-    <iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%84%9C%EB%8C%80%EB%AC%B8%EA%B5%AC%20%EA%B0%80%EC%9E%AC%EC%9A%B8%EB%A1%9C%2052%20%20%EC%8A%B9%EC%9A%B0%EB%B9%8C%EB%94%A9%20301%ED%98%B8&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="센터 위치 지도"></iframe>
+    <div id="kakao-map" style="width:100%;height:100%;"></div>
   </div>
   <div class="map-directions">
     <div class="map-directions-title">오시는 길</div>
     <div class="map-directions-addr">서울 서대문구 가재울로 52 승우빌딩 301호 / (지번) 남가좌동 206-11</div>
-    <div class="map-directions-note">지도 확인이 원활하지 않을 수도 있어서 정확한 위치는 "지도에서 보기"를 확인해보세요.</div>
   </div>
   </div>
   <div class="map-consult-card">
@@ -160,5 +159,22 @@
   })();
 </script>
 
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=f78f8b0807a34e4ac5e937477afbba51&libraries=services&autoload=false"></script>
+<script>
+  kakao.maps.load(function() {
+    var container = document.getElementById('kakao-map');
+    if (!container) return;
+    var geocoder = new kakao.maps.services.Geocoder();
+    var fallback = new kakao.maps.LatLng(37.5665, 126.9780);
+    var map = new kakao.maps.Map(container, { center: fallback, level: 4 });
+    geocoder.addressSearch("서울 서대문구 가재울로 52 승우빌딩 301호 / (지번) 남가좌동 206-11", function(result, status) {
+      if (status === kakao.maps.services.Status.OK) {
+        var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+        map.setCenter(coords);
+        new kakao.maps.Marker({ map: map, position: coords });
+      }
+    });
+  });
+</script>
 </body>
 </html>

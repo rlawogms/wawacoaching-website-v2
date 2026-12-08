@@ -51,12 +51,11 @@
 <section class="map-embed-section">
   <div class="map-embed-left">
   <div class="map-embed-wrap">
-    <iframe src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%20%EB%B6%80%EC%B2%9C%EC%8B%9C%20%EC%9B%90%EB%AF%B8%EA%B5%AC%20%EC%83%81%EC%9D%BC%EB%A1%9C%2069%20%20%EB%B0%98%EB%8B%AC%EB%A7%88%EC%9D%84%20%EC%A0%9C%EC%83%81%EA%B0%80%EB%8F%99%20%EC%A0%9C%203%EC%B8%B5%20%EC%A0%9C%20304%ED%98%B8%20%EC%99%80%EC%99%80%ED%95%99%EC%8A%B5%EC%BD%94%EC%B9%AD%ED%95%99%EC%9B%90&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="센터 위치 지도"></iframe>
+    <div id="kakao-map" style="width:100%;height:100%;"></div>
   </div>
   <div class="map-directions">
     <div class="map-directions-title">오시는 길</div>
     <div class="map-directions-addr">경기 부천시 원미구 상일로 69 반달마을 제상가동 3층 304호 / (지번) 상동 397</div>
-    <div class="map-directions-note">지도 확인이 원활하지 않을 수도 있어서 정확한 위치는 "지도에서 보기"를 확인해보세요.</div>
   </div>
   </div>
   <div class="map-consult-card">
@@ -171,5 +170,22 @@
   })();
 </script>
 
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=f78f8b0807a34e4ac5e937477afbba51&libraries=services&autoload=false"></script>
+<script>
+  kakao.maps.load(function() {
+    var container = document.getElementById('kakao-map');
+    if (!container) return;
+    var geocoder = new kakao.maps.services.Geocoder();
+    var fallback = new kakao.maps.LatLng(37.5665, 126.9780);
+    var map = new kakao.maps.Map(container, { center: fallback, level: 4 });
+    geocoder.addressSearch("경기 부천시 원미구 상일로 69 반달마을 제상가동 3층 304호 / (지번) 상동 397", function(result, status) {
+      if (status === kakao.maps.services.Status.OK) {
+        var coords = new kakao.maps.LatLng(result[0].y, result[0].x);
+        map.setCenter(coords);
+        new kakao.maps.Marker({ map: map, position: coords });
+      }
+    });
+  });
+</script>
 </body>
 </html>
