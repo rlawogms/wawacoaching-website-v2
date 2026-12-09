@@ -111,6 +111,26 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
 .stat-num { font-size: 22px; font-weight: 800; color: #0E6659; }
 .stat-label { font-size: 12.5px; color: #777; margin-top: 4px; }
 
+.concern-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.concern-item { display: flex; align-items: center; gap: 10px; background: #FFF8EA; border: 1px solid #F0DDB0; border-radius: 12px; padding: 16px 18px; font-size: 13.5px; font-weight: 600; color: #5a4a2a; }
+.concern-item i { font-size: 18px; color: #C97A2B; flex-shrink: 0; }
+@media (max-width: 800px) { .concern-grid { grid-template-columns: 1fr; } }
+
+.process-grid { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.process-step { background: #FAF7F0; border: 1px solid #EDE6D6; border-radius: 14px; padding: 22px 16px; text-align: center; flex: 1; min-width: 150px; }
+.process-num { width: 30px; height: 30px; border-radius: 50%; background: #0E6659; color: #F0A93B; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; }
+.process-title { font-size: 15px; font-weight: 800; color: #1a1a1a; margin-bottom: 6px; }
+.process-title span { font-size: 11px; font-weight: 600; color: #999; margin-left: 4px; }
+.process-text { font-size: 12px; color: #777; line-height: 1.6; }
+.process-arrow { display: flex; align-items: center; color: #F0A93B; font-size: 18px; }
+@media (max-width: 800px) { .process-arrow { display:none; } .process-grid { flex-direction: column; } }
+
+.report-box { display: flex; align-items: center; gap: 20px; background: #0E6659; border-radius: 18px; padding: 32px 30px; color: #fff; }
+.report-box-icon { width: 56px; height: 56px; border-radius: 50%; background: rgba(240,169,59,0.2); color: #F0A93B; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.report-box-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.report-box-sub { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.8; }
+@media (max-width: 600px) { .report-box { flex-direction: column; text-align: center; } }
+
 .section { padding: 56px 32px; max-width: 1000px; margin: 0 auto; }
 .section-head { text-align: center; margin-bottom: 36px; }
 .section-title { font-size: 24px; font-weight: 800; color: #1a1a1a; }
@@ -287,6 +307,21 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
   <div class="stat-item"><div class="stat-num">200+</div><div class="stat-label">전국 지점 네트워크</div></div>
 </div>
 
+<section class="section" id="concerns">
+  <div class="section-head">
+    <div class="section-title">혹시 이런 고민 있으신가요?</div>
+    <div class="section-sub">와와코칭은 성적보다 먼저, 이 고민들을 해결하는 것부터 시작합니다</div>
+  </div>
+  <div class="concern-grid">
+    <div class="concern-item"><i class="ti ti-mood-sad"></i> 학원은 다니는데 성적이 제자리예요</div>
+    <div class="concern-item"><i class="ti ti-clock-off"></i> 혼자 있으면 책상 앞에 오래 못 앉아 있어요</div>
+    <div class="concern-item"><i class="ti ti-help-circle"></i> 왜 공부해야 하는지 모르겠다고 해요</div>
+    <div class="concern-item"><i class="ti ti-calendar-event"></i> 시험 기간에만 반짝 공부해요</div>
+    <div class="concern-item"><i class="ti ti-eye-off"></i> 아이가 뭘 공부하는지 저도 잘 몰라요</div>
+    <div class="concern-item"><i class="ti ti-repeat"></i> 똑같은 유형을 계속 틀려요</div>
+  </div>
+</section>
+
 <section class="section" id="system">
   <div class="section-head">
     <div class="section-title">와와코칭의 4가지 코칭 시스템</div>
@@ -312,6 +347,51 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
       <div class="pillar-icon"><i class="ti ti-bulb"></i></div>
       <div class="pillar-title">자기주도학습</div>
       <div class="pillar-text">스스로 계획하고 점검하는 학습 태도를 함께 만들어갑니다</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-head">
+    <div class="section-title">4C 코칭은 이렇게 진행됩니다</div>
+    <div class="section-sub">계획-실행-점검-보완, 네 단계를 매주 반복하며 스스로 공부하는 힘을 기릅니다</div>
+  </div>
+  <div class="process-grid">
+    <div class="process-step">
+      <div class="process-num">1</div>
+      <div class="process-title">계획 <span>Plan</span></div>
+      <div class="process-text">이번 주 학습 분량과 우선순위를 선생님과 함께 구체적으로 정합니다</div>
+    </div>
+    <div class="process-arrow"><i class="ti ti-arrow-right"></i></div>
+    <div class="process-step">
+      <div class="process-num">2</div>
+      <div class="process-title">실행 <span>Do</span></div>
+      <div class="process-text">정한 계획을 실제 학습 시간에 옮기고 지키는 연습을 반복합니다</div>
+    </div>
+    <div class="process-arrow"><i class="ti ti-arrow-right"></i></div>
+    <div class="process-step">
+      <div class="process-num">3</div>
+      <div class="process-title">점검 <span>Check</span></div>
+      <div class="process-text">AI 학습 분석 데이터로 계획대로 됐는지, 이해가 됐는지 확인합니다</div>
+    </div>
+    <div class="process-arrow"><i class="ti ti-arrow-right"></i></div>
+    <div class="process-step">
+      <div class="process-num">4</div>
+      <div class="process-title">보완 <span>Care</span></div>
+      <div class="process-text">점검에서 드러난 부족한 부분을 다음 주 계획에 다시 반영합니다</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:20px;">
+    <a href="news/4C코칭이란.html" style="color:#0E6659;font-weight:700;font-size:13.5px;text-decoration:none;border-bottom:2px solid #F0A93B;padding-bottom:2px;">4C 코칭 자세히 보기 →</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="report-box">
+    <div class="report-box-icon"><i class="ti ti-report"></i></div>
+    <div>
+      <div class="report-box-title">학부모님께는 "리포트"로 보여드립니다</div>
+      <div class="report-box-sub">아이가 어떤 유형을 자주 틀리는지, 학습 시간과 성취도 변화가 어떻게 바뀌고 있는지 AI 학습 분석 리포트로 확인하실 수 있습니다. 담당 선생님이 이 리포트를 바탕으로 학습 방향을 조정해드립니다.</div>
     </div>
   </div>
 </section>
