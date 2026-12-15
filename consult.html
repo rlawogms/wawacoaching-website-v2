@@ -17,6 +17,12 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://wawa-coaching.co.kr/og-thumbnail.png?v=4" />
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"와와코칭 상담은 어떻게 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"신청서 작성 후 담당 코치가 3시간 이내 연락드리며, 진단→분석→트레이닝 단계로 학습 습관과 취약 과목을 함께 확인하는 진단 상담을 진행합니다. 상담 중 방문·화상 수업 여부와 수강료도 함께 안내받습니다."}},
+{"@type":"Question","name":"와와코칭 상담 비용은 얼마인가요?","acceptedAnswer":{"@type":"Answer","text":"상담 신청과 진단 상담은 무료로 진행됩니다. 정확한 수강료는 상담을 통해 지점별로 안내받을 수 있습니다."}}
+]}
+</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 <style>
@@ -76,6 +82,15 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
 }
 .consult-visit-btn i { font-size: 19px; }
 .consult-visit-btn:hover { background: #d9962f; }
+
+.process-section { padding: 48px 32px; max-width: 760px; margin: 0 auto; }
+.process-section h2 { font-size: 20px; font-weight: 800; color: #1a1a1a; margin-bottom: 20px; text-align: center; }
+.process-list { display: flex; flex-direction: column; gap: 16px; }
+.process-item { display: flex; gap: 16px; align-items: flex-start; }
+.process-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: #0E6659; color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.process-text { font-size: 14px; color: rgba(0,0,0,0.75); line-height: 1.7; padding-top: 3px; }
+.process-text strong { color: #1a1a1a; }
+.process-note { margin-top: 20px; font-size: 13px; color: rgba(0,0,0,0.5); text-align: center; }
 
 .footer { background: #0A2620; color: rgba(255,255,255,0.6); padding: 40px; font-size: 13px; line-height: 1.9; }
 .footer strong { color: rgba(255,255,255,0.9); font-size: 16px; display: block; margin-bottom: 10px; }
@@ -286,6 +301,29 @@ body { font-family: 'Noto Sans KR', sans-serif; color: #1a1a1a; background: #fff
     <div class="consult-divider">또는</div>
     <a href="https://naver.me/xzH3E0Je" target="_blank" rel="noopener" class="consult-visit-btn"><i class="ti ti-clipboard-text"></i> 방문 상담 신청서 작성하기</a>
   </div>
+</section>
+
+<section class="process-section">
+  <h2>상담은 이렇게 진행됩니다</h2>
+  <div class="process-list">
+    <div class="process-item">
+      <span class="process-num">1</span>
+      <p class="process-text"><strong>신청서 작성</strong> — 학생 이름·학년·희망 과목·지역을 남겨 상담을 신청합니다.</p>
+    </div>
+    <div class="process-item">
+      <span class="process-num">2</span>
+      <p class="process-text"><strong>담당 코치 연락</strong> — 신청 후 담당 코치가 3시간 이내 연락드립니다.</p>
+    </div>
+    <div class="process-item">
+      <span class="process-num">3</span>
+      <p class="process-text"><strong>진단 상담</strong> — 진단→분석→트레이닝 단계로 아이의 학습 습관과 취약 과목을 함께 확인합니다.</p>
+    </div>
+    <div class="process-item">
+      <span class="process-num">4</span>
+      <p class="process-text"><strong>비용·수업 방식 안내</strong> — 상담 중 방문·화상 수업 여부와 수강료를 함께 안내받습니다.</p>
+    </div>
+  </div>
+  <p class="process-note">상담 신청과 진단 상담은 무료로 진행됩니다.</p>
 </section>
 
 <footer class="footer">
